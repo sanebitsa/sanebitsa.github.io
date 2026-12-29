@@ -1,0 +1,57 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.750
+When three stops share one line,
+how do you know they all moved?
+
+00:00:04.750 --> 00:00:09.375
+I arm the short. FuBot opens
+with eight contracts.
+
+00:00:09.375 --> 00:00:13.000
+Four more fill with their own
+stop and target.
+
+00:00:13.000 --> 00:00:16.750
+Two more fill. Three stops now protect
+fourteen contracts.
+
+00:00:16.750 --> 00:00:21.250
+The +1 fails generation validation.
+The position stays at fourteen.
+
+00:00:21.250 --> 00:00:26.500
+Maximum favorable excursion, or MFE,
+tracks the largest move in our favor.
+
+00:00:26.500 --> 00:00:31.500
+At 30 points of MFE, all three stops move
+to breakeven for the whole position.
+
+00:00:31.500 --> 00:00:36.000
+The ledger confirms all three changes
+in just over 267 milliseconds.
+
+00:00:36.000 --> 00:00:40.125
+At 50 points of MFE, FuBot trails
+using completed one-minute bars.
+
+00:00:40.125 --> 00:00:43.500
+All three stops now sit at 28,162.25.
+
+00:00:43.500 --> 00:00:48.000
+The next bar proposes 28,142.
+No broker update confirms the change.
+
+00:00:48.000 --> 00:00:51.500
+The last broker-confirmed stop
+remains at 28,162.25.
+
+00:00:51.500 --> 00:00:55.250
+The trigger is 28,162.25.
+All three orders fill at 28,164.00.
+
+00:00:55.250 --> 00:01:00.000
+FuBot releases ownership only after
+reconciling the position and all orders.
+

@@ -1,0 +1,57 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.250
+To prove a fix, I first need a test
+that fails the same way.
+
+00:00:04.250 --> 00:00:08.250
+First, FuBot moved one protective stop
+and left the other behind.
+
+00:00:08.250 --> 00:00:12.250
+Then a timed exit removed protection
+but left the position open.
+
+00:00:12.250 --> 00:00:17.500
+Seven entries and their stops canceled.
+No fills. FuBot still blocked my next signal.
+
+00:00:17.500 --> 00:00:21.500
+My unit tests missed the third bug.
+Matching timestamps hid it.
+
+00:00:21.500 --> 00:00:26.250
+I ran both FuBot binaries against MockStepX
+with identical strategy settings.
+
+00:00:26.250 --> 00:00:30.250
+MockStepX kept two orders open
+after the position closed.
+
+00:00:30.250 --> 00:00:34.750
+Back to bug three. REST kept microseconds.
+The stream kept milliseconds.
+
+00:00:34.750 --> 00:00:38.750
+FuBot missed the match, kept the lock
+and blocked the signal.
+
+00:00:38.750 --> 00:00:43.250
+I matched times to the millisecond only
+for the same canceled order.
+
+00:00:43.250 --> 00:00:47.000
+I replayed the same five-minute timeout
+with both builds.
+
+00:00:47.000 --> 00:00:51.500
+Both ownership records now cleared
+before the next signal arrived.
+
+00:00:51.500 --> 00:00:55.750
+The patched build accepted the signal.
+The simulated order filled.
+
+00:00:55.750 --> 00:01:00.000
+After the exit, both systems agreed.
+No position. No working orders.

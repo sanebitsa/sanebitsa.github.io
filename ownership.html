@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When is a position really closed? — Anthony Huynh</title>
+  <meta name="description" content="An order can still execute after the position reaches zero. In this Practice recording, less than one video frame separates the position update from the last cancellation. The journal records both.">
+  <meta name="author" content="Anthony Huynh">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0F151D">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anthony Huynh">
+  <meta property="og:title" content="When is a position really closed? — Anthony Huynh">
+  <meta property="og:description" content="An order can still execute after the position reaches zero. In this Practice recording, less than one video frame separates the position update from the last cancellation. The journal records both.">
+  <meta property="og:image" content="assets/brand/share-1200x630.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anthony Huynh · AI + Software Engineering">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="When is a position really closed? — Anthony Huynh">
+  <meta name="twitter:description" content="An order can still execute after the position reaches zero. In this Practice recording, less than one video frame separates the position update from the last cancellation. The journal records both.">
+  <meta name="twitter:image" content="assets/brand/share-1200x630.png">
+  <meta name="twitter:image:alt" content="Anthony Huynh · AI + Software Engineering">
+  <link rel="preload" as="font" href="assets/type/InterDisplay-Medium.woff2" type="font/woff2" crossorigin>
+  <script>try { if(localStorage.getItem('ah-color') === 'dark') document.documentElement.dataset.theme='dark' } catch {}</script>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/captions.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap mast-row">
+      <a class="brand" href="index.html"><img class="for-paper" src="assets/brand/on-light.svg" width="823" height="116" alt="Anthony Huynh"><img class="for-midnight" src="assets/brand/on-dark.svg" width="823" height="116" alt="Anthony Huynh"></a>
+      <nav aria-label="Main" id="nav">
+        <a href="index.html#case">Case studies</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="tools">
+        <button hidden aria-label="Dark theme" title="Dark theme" aria-pressed="false" id="theme"><svg aria-hidden="true" class="icon i-moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M20.5 14.1A9 9 0 0 1 9.9 3.5 8.8 8.8 0 1 0 20.5 14Z"/></svg><svg aria-hidden="true" class="icon i-sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg></button>
+        <button hidden id="menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" class="icon i-menu" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 8h18M3 16h18"/></svg><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap article" id="main">
+    <a class="link back" href="index.html#case"><svg aria-hidden="true" class="icon i-left" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M20 12H4m6-6-6 6 6 6"/></svg> All case studies</a>
+    <header class="article-intro">
+      <p class="eyebrow"><span>Case 01 &nbsp;/&nbsp; <span class="product-label">Fu<span class="product-end">Bot</span></span></span></p>
+      <h1>When is a position really closed?</h1>
+      <p class="lead">An order can still execute after the position reaches zero. In this Practice recording, less than one video frame separates the position update from the last cancellation. The journal records both.</p>
+    </header>
+    <section id="film" aria-label="Film 01 — Three stops. One position.">
+      <div class="player">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="assets/media/01-poster.png" src="assets/media/01.mp4" aria-label="Three stops. One position. — TopstepX Practice, silent with on-screen captions">
+        <track kind="captions" label="English" srclang="en" src="assets/media/01.vtt">
+        <a href="assets/media/01.mp4">Open the film</a>
+      </video>
+      </div>
+      <div class="chapters">
+        <h2>TopstepX Practice</h2>
+        <p>One continuous Practice recording, accelerated to fit.</p>
+        <a href="assets/media/01.mp4#t=0" data-time="0"><span class="clock">00:00</span><span>Three separate orders</span></a>
+        <a href="assets/media/01.mp4#t=26.5" data-time="26.5"><span class="clock">00:26</span><span>Independent confirmations</span></a>
+        <a href="assets/media/01.mp4#t=43.5" data-time="43.5"><span class="clock">00:43</span><span>An unconfirmed change</span></a>
+        <a href="assets/media/01.mp4#t=51.5" data-time="51.5"><span class="clock">00:51</span><span>Three stop fills and the exit</span></a>
+        <p>01:00 · Silent with on-screen captions</p>
+      </div>
+    </section>
+    <details class="transcript">
+      <summary><svg aria-hidden="true" class="icon i-plus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16M12 4v16"/></svg>Film transcript</summary>
+      <!-- cues -->
+      <a href="assets/media/01.mp4#t=0" data-time="0"><span class="clock">00:00</span><span>When three stops share one line, how do you know they all moved?</span></a>
+      <a href="assets/media/01.mp4#t=4.75" data-time="4.75"><span class="clock">00:04</span><span>I arm the short. FuBot opens with eight contracts.</span></a>
+      <a href="assets/media/01.mp4#t=9.375" data-time="9.375"><span class="clock">00:09</span><span>Four more fill with their own stop and target.</span></a>
+      <a href="assets/media/01.mp4#t=13" data-time="13"><span class="clock">00:13</span><span>Two more fill. Three stops now protect fourteen contracts.</span></a>
+      <a href="assets/media/01.mp4#t=16.75" data-time="16.75"><span class="clock">00:16</span><span>The +1 fails generation validation. The position stays at fourteen.</span></a>
+      <a href="assets/media/01.mp4#t=21.25" data-time="21.25"><span class="clock">00:21</span><span>Maximum favorable excursion, or MFE, tracks the largest move in our favor.</span></a>
+      <a href="assets/media/01.mp4#t=26.5" data-time="26.5"><span class="clock">00:26</span><span>At 30 points of MFE, all three stops move to breakeven for the whole position.</span></a>
+      <a href="assets/media/01.mp4#t=31.5" data-time="31.5"><span class="clock">00:31</span><span>The ledger confirms all three changes in just over 267 milliseconds.</span></a>
+      <a href="assets/media/01.mp4#t=36" data-time="36"><span class="clock">00:36</span><span>At 50 points of MFE, FuBot trails using completed one-minute bars.</span></a>
+      <a href="assets/media/01.mp4#t=40.125" data-time="40.125"><span class="clock">00:40</span><span>All three stops now sit at 28,162.25.</span></a>
+      <a href="assets/media/01.mp4#t=43.5" data-time="43.5"><span class="clock">00:43</span><span>The next bar proposes 28,142. No broker update confirms the change.</span></a>
+      <a href="assets/media/01.mp4#t=48" data-time="48"><span class="clock">00:48</span><span>The last broker-confirmed stop remains at 28,162.25.</span></a>
+      <a href="assets/media/01.mp4#t=51.5" data-time="51.5"><span class="clock">00:51</span><span>The trigger is 28,162.25. All three orders fill at 28,164.00.</span></a>
+      <a href="assets/media/01.mp4#t=55.25" data-time="55.25"><span class="clock">00:55</span><span>FuBot releases ownership only after reconciling the position and all orders.</span></a>
+      <!-- /cues -->
+    </details>
+    <article class="article-text">
+      <h2>Three stops on one line</h2>
+      <p>A stop triggers an exit when the price reaches a preset threshold. A target is an order to exit at a chosen price if the market moves in my favor. Once the stop fills, its paired target could open an unintended position if it stays active.</p>
+      <p>I built one position in three steps, adding eight, four, then two contracts. Each entry had its own stop and target. FuBot never sent a fourth entry because it couldn’t verify that the request belonged to the current position. I haven’t established why that check failed.</p>
+      <h2>Checking each order independently</h2>
+      <p>At 00:26.5, the three stops move to the same price. The chart draws one line, but the ledger keeps a separate order ID and quantity for each stop. I checked all three updates against those records. The last confirmation arrived 267.364 ms after the trigger.</p>
+      <p>FuBot moved all three stops again. At the end of the next minute it proposed another change, but I found no corresponding modification or broker confirmation. The exit records still showed the last confirmed price.</p>
+      <h2>Why zero contracts wasn’t enough</h2>
+      <p>At 00:51.5, all three stops fill in sequence. The position falls from 14 contracts to 6, then 2, then zero. The local journal records the last target cancellation 8.008 ms after the position reached zero. FuBot released ownership only after it confirmed the position was closed and all three targets had canceled.</p>
+      <figure class="journal">
+        <figcaption class="evidence-head"><span>Local journal</span><span>UTC</span></figcaption>
+        <div><code>01:11:05.169951</code><span>Position reaches zero</span></div>
+        <div><code>01:11:05.177959</code><span>Last target cancels</span></div>
+        <div><code>01:11:06.197370</code><span>FuBot releases ownership</span></div>
+      </figure>
+      <h2>What a failed assertion told me</h2>
+      <p>In an offline MockstepX run, a target fill coincided with a request to change the paired stop. The test required an exact accounting of every change request. One unexpected <code>Modify</code> request failed that assertion. The simulator returned HTTP 200 with <code>success=false</code> and “Order not open.” The API contract permits this rejection, and the request changed no orders.</p>
+      <p>The proxy recorded when the request arrived. To find out how the outcome depended on what FuBot knew before sending it, I ran two matched controls with the same code.</p>
+      <p>When FuBot’s last check showed the target fill, a closed position and a canceled stop, it sent no modification. When the request was already in flight as the position closed, FuBot handled one rejection without retrying, even after reloading its saved state. Both controls passed. The original assertion still failed. That trace alone can’t establish what FuBot knew at dispatch or whether it acted incorrectly.</p>
+    </article>
+    <a class="next" href="timing.html">
+      <span class="eyebrow"><span>Next &nbsp;/&nbsp; <span class="product-label">Fu<span class="product-end">Bot</span></span></span></span>
+      <span>What starts the clock? <svg aria-hidden="true" class="icon i-right" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+    </a>
+  </main>
+  <footer class="wrap foot"><a class="brand" href="index.html"><img class="for-paper" src="assets/brand/on-light.svg" width="823" height="116" alt="Anthony Huynh"><img class="for-midnight" src="assets/brand/on-dark.svg" width="823" height="116" alt="Anthony Huynh"></a><a class="link" href="#top">Back to top <svg aria-hidden="true" class="icon i-up" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+    <div class="ownership">
+      <p><strong>© 2026 Anthony Huynh. All rights reserved.</strong> FuBot™, MockstepX™, and Entangled-CLI™ are trademarks of Anthony Huynh. Other trademarks belong to their respective owners.</p>
+      <p>Third-party names, marks, software, and assets, including broker interfaces and fonts, belong to their respective owners. Third-party licensed content is subject to its applicable license.</p>
+    </div>
+  </footer>
+</body>
+</html>

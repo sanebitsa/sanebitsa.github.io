@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+When does a 15-bar exit timer begin?
+At the signal, order submission, or fill?
+
+00:00:05.000 --> 00:00:09.625
+My first signal allows four ticks of chase
+and six retries in 20 seconds.
+
+00:00:09.625 --> 00:00:14.250
+Each retry waits for the old limit
+and its attached stop to cancel.
+
+00:00:14.250 --> 00:00:18.500
+All seven pairs cancel unfilled.
+FuBot releases ownership.
+
+00:00:18.500 --> 00:00:24.000
+I send another signal. The second recording
+begins after the first replacement.
+
+00:00:24.000 --> 00:00:28.125
+Watch the sell limit disappear
+and return at 28,113.
+
+00:00:28.125 --> 00:00:32.625
+The first confirmed fill starts the clock.
+I’m now short one MNQ contract.
+
+00:00:32.625 --> 00:00:36.500
+A 100-point stop protects the short.
+There’s no profit target.
+
+00:00:36.500 --> 00:00:41.500
+The fill comes partway through a minute.
+Only full one-minute bars count.
+
+00:00:41.500 --> 00:00:46.250
+Counting full bars takes us past 15:00.
+FuBot asks to close at 15:21.
+
+00:00:46.250 --> 00:00:48.625
+FuBot closes with
+the stop in place.
+
+00:00:48.625 --> 00:00:51.750
+The position is flat.
+The stop is still visible.
+
+00:00:51.750 --> 00:00:55.750
+FuBot confirms the stop cancellation
+and reconciles both records.
+
+00:00:55.750 --> 00:01:00.000
+Only then does FuBot release ownership
+for the next signal.
+
