@@ -57,7 +57,7 @@
         <p class="lead">Event-driven systems in Rust, API simulators that reproduce real-world failures, and deployment tools that verify the running binary.</p>
         <div class="actions">
           <a class="primary" aria-label="Watch demo 01:00 — Three stops. One position." href="ownership.html#film" data-film="01"><svg aria-hidden="true" class="icon i-play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M6 4.8c0-1 1.1-1.6 2-1.1l12 7.2a1.3 1.3 0 0 1 0 2.2L8 20.3a1.3 1.3 0 0 1-2-1.1Z" fill="currentColor" stroke="none"/></svg>Watch demo <span>01:00</span></a>
-          <a class="link" href="#replay">Explore MockstepX <svg aria-hidden="true" class="icon i-down" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+          <a class="link" href="#replay">Explore the replay <svg aria-hidden="true" class="icon i-down" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
         </div>
       </div>
       <div class="assembly" role="group" aria-label="Explore the three projects">
@@ -65,7 +65,7 @@
         <img class="chip-logo chip-small" src="assets/brand/micro.svg" width="100" height="100" alt="">
         <img class="chip-logo chip-large" src="assets/brand/emblem.svg" width="100" height="100" alt="">
         <a href="#fubot" class="layer layer-0 product-label">Fu<span class="product-end">Bot</span><svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l10 10m-8 0h8V5"/></svg></a>
-        <a href="#mockstepx" class="layer layer-1 product-label">Mockstep<span class="product-end">X</span><svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l10 10m-8 0h8V5"/></svg></a>
+        <a href="#mockstepx" class="layer layer-1 product-label">Fu<span class="product-end">Sim</span><svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l10 10m-8 0h8V5"/></svg></a>
         <a href="#entangled" class="layer layer-2 product-label">Entangled-<span class="product-end">CLI</span><svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l10 10m-8 0h8V5"/></svg></a>
       </div>
     </section>
@@ -129,7 +129,7 @@
             </div>
           </div>
           <div class="prose explanation">
-            <p>In a synthetic MockstepX replay, I sent a new request 72 seconds after the last cancellation. The released FuBot binary blocked it again.</p>
+            <p>I reproduced the failure with MockstepX, the original Python simulator. In that replay I sent a new request 72 seconds after the last cancellation. The released FuBot binary blocked it again.</p>
             <p>My earlier test had reused one creation time. This time the REST API kept microseconds and the event stream kept milliseconds. I supplied the extra 321 microseconds as a test input. Both timestamps describe when the same order was created.</p>
             <h3>When can two timestamps match?</h3>
             <p>FuBot saved the REST time, then required an exact match when the cancellation arrived. The missing digits left the cancellation unresolved and the previous operation in control.</p>
@@ -150,7 +150,7 @@
           </div>
           <div class="chapters">
             <h3 id="montage-title">Three bugs. One lesson.</h3>
-            <p>The montage combines two first-day TopstepX Practice clips, an illustration from the next day’s journal and recorded results from two offline tests.</p>
+            <p>The montage combines two first-day TopstepX Practice clips, an illustration from the next day’s journal and two recorded offline tests. I ran those tests with MockstepX before the Rust port.</p>
             <a href="assets/media/03.mp4#t=0" data-time="0"><span class="clock">00:00</span><span>Two first-day failures</span></a>
             <a href="assets/media/03.mp4#t=12.25" data-time="12.25"><span class="clock">00:12</span><span>B010 · No fills, next signal blocked</span></a>
             <a href="assets/media/03.mp4#t=26.25" data-time="26.25"><span class="clock">00:26</span><span>B006 · Separate replay, stop and target still open</span></a>
@@ -192,11 +192,13 @@
         </div>
       </article>
       <article id="mockstepx" class="project">
-        <div class="project-name"><svg aria-hidden="true" class="icon i-sim" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 2 2 7l10 5 10-5-10-5Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg><h3 class="product-label">Mockstep<span class="product-end">X</span></h3><span>Python</span></div>
-        <div><h4>Broker simulation</h4><p>I reproduce the broker’s API contract and event streams so the real FuBot binary can run through its normal interfaces. I can delay events, vary timestamp precision, or race a position close against cancellation of its protective orders.</p>
-          <details><summary><svg aria-hidden="true" class="icon i-plus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16M12 4v16"/></svg>Design decisions<span class="sr"> for MockstepX</span></summary>
-            <p>One clock drives prices, fills, and market history. I can step through scripted events, generate a synthetic market, or replay a recording. Even when timestamps tie, the simulator preserves the original event order.</p>
-            <a class="link more" href="#replay">Explore the regression <svg aria-hidden="true" class="icon i-right" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        <div class="project-name"><svg aria-hidden="true" class="icon i-sim" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 2 2 7l10 5 10-5-10-5Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg><h3 class="product-label">Fu<span class="product-end">Sim</span></h3><span>Rust</span></div>
+        <div><h4>Broker simulation</h4><p>I ported MockstepX from Python to Rust as FuSim. In one test, the simulator accepted an order and dropped the response. I checked that FuBot recovered without submitting the order twice.</p>
+          <details><summary><svg aria-hidden="true" class="icon i-plus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16M12 4v16"/></svg>Design decisions<span class="sr"> for FuSim</span></summary>
+            <p>I replayed the same inputs through both versions and restarted the programs consuming the data. With either simulator, the downstream application retained all 57 records and emitted no duplicates.</p>
+            <p>FuSim 0.1.0 passed independent review for all eight required milestones in isolated synthetic tests. The project remains private. I deferred the optional SignalR integration and haven’t deployed FuSim to production.</p>
+            <p>FuAuth, formerly FuAuthenticate, manages token renewal and writes to a central token store. Other services read from that store. FuSim runs independently of it.</p>
+            <a class="link more" href="#replay">Explore the MockstepX regression <svg aria-hidden="true" class="icon i-right" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
           </details>
           
         </div>
