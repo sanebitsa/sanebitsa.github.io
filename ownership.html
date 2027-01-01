@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>When is a position really closed? — Anthony Huynh</title>
-  <meta name="description" content="An order can still execute after the position reaches zero. In this Practice recording, less than one video frame separates the position update from the last cancellation. The journal records both.">
+  <title>When is a position really closed? | Anthony Huynh</title>
+  <meta name="description" content="An order can still execute after the position reaches zero. In this TopstepX Practice recording, the local journal captured the last target cancellation just 8.008 milliseconds later.">
   <meta name="author" content="Anthony Huynh">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64">
@@ -15,16 +15,16 @@
   <meta name="theme-color" content="#0F151D">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Anthony Huynh">
-  <meta property="og:title" content="When is a position really closed? — Anthony Huynh">
-  <meta property="og:description" content="An order can still execute after the position reaches zero. In this Practice recording, less than one video frame separates the position update from the last cancellation. The journal records both.">
+  <meta property="og:title" content="When is a position really closed? | Anthony Huynh">
+  <meta property="og:description" content="An order can still execute after the position reaches zero. In this TopstepX Practice recording, the local journal captured the last target cancellation just 8.008 milliseconds later.">
   <meta property="og:image" content="assets/brand/share-1200x630.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Anthony Huynh · AI + Software Engineering">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="When is a position really closed? — Anthony Huynh">
-  <meta name="twitter:description" content="An order can still execute after the position reaches zero. In this Practice recording, less than one video frame separates the position update from the last cancellation. The journal records both.">
+  <meta name="twitter:title" content="When is a position really closed? | Anthony Huynh">
+  <meta name="twitter:description" content="An order can still execute after the position reaches zero. In this TopstepX Practice recording, the local journal captured the last target cancellation just 8.008 milliseconds later.">
   <meta name="twitter:image" content="assets/brand/share-1200x630.png">
   <meta name="twitter:image:alt" content="Anthony Huynh · AI + Software Engineering">
   <link rel="preload" as="font" href="assets/type/InterDisplay-Medium.woff2" type="font/woff2" crossorigin>
@@ -42,6 +42,7 @@
         <a href="index.html#case">Case studies</a>
         <a href="index.html#projects">Projects</a>
         <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
       </nav>
       <div class="tools">
         <button hidden aria-label="Dark theme" title="Dark theme" aria-pressed="false" id="theme"><svg aria-hidden="true" class="icon i-moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M20.5 14.1A9 9 0 0 1 9.9 3.5 8.8 8.8 0 1 0 20.5 14Z"/></svg><svg aria-hidden="true" class="icon i-sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg></button>
@@ -54,11 +55,11 @@
     <header class="article-intro">
       <p class="eyebrow"><span>Case 01 &nbsp;/&nbsp; <span class="product-label">Fu<span class="product-end">Bot</span></span></span></p>
       <h1>When is a position really closed?</h1>
-      <p class="lead">An order can still execute after the position reaches zero. In this Practice recording, less than one video frame separates the position update from the last cancellation. The journal records both.</p>
+      <p class="lead">An order can still execute after the position reaches zero. In this TopstepX Practice recording, the local journal captured the last target cancellation just 8.008 milliseconds later.</p>
     </header>
-    <section id="film" aria-label="Film 01 — Three stops. One position.">
+    <section id="film" aria-label="Film 01. Three stops. One position.">
       <div class="player">
-      <video controls playsinline preload="none" width="1920" height="1080" poster="assets/media/01-poster.png" src="assets/media/01.mp4" aria-label="Three stops. One position. — TopstepX Practice, silent with on-screen captions">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="assets/media/01-poster.png" src="assets/media/01.mp4" aria-label="Three stops. One position. TopstepX Practice. Silent with on-screen captions.">
         <track kind="captions" label="English" srclang="en" src="assets/media/01.vtt">
         <a href="assets/media/01.mp4">Open the film</a>
       </video>
@@ -95,22 +96,23 @@
     <article class="article-text">
       <h2>Three stops on one line</h2>
       <p>A stop triggers an exit when the price reaches a preset threshold. A target is an order to exit at a chosen price if the market moves in my favor. Once the stop fills, its paired target could open an unintended position if it stays active.</p>
-      <p>I built one position in three steps, adding eight, four, then two contracts. Each entry had its own stop and target. FuBot never sent a fourth entry because it couldn’t verify that the request belonged to the current position. I haven’t established why that check failed.</p>
+      <p>I built the position in three steps, adding eight contracts, then four, then two. Each entry had its own stop and target. FuBot withheld a fourth entry because it couldn’t verify that the request belonged to the current position. The reason that check failed remains unresolved.</p>
       <h2>Checking each order independently</h2>
-      <p>At 00:26.5, the three stops move to the same price. The chart draws one line, but the ledger keeps a separate order ID and quantity for each stop. I checked all three updates against those records. The last confirmation arrived 267.364 ms after the trigger.</p>
-      <p>FuBot moved all three stops again. At the end of the next minute it proposed another change, but I found no corresponding modification or broker confirmation. The exit records still showed the last confirmed price.</p>
+      <p>At 00:26.5, all three stops move to the same price. Although the chart displays one line, the ledger retains a separate order ID and quantity for each stop. Checking the updates against those records showed that the last confirmation arrived 267.364 ms after the trigger.</p>
+      <p>FuBot moved all three stops again and proposed another change at the end of the following minute. I found no corresponding modification or broker confirmation, and the exit records still showed the last confirmed price.</p>
       <h2>Why zero contracts wasn’t enough</h2>
-      <p>At 00:51.5, all three stops fill in sequence. The position falls from 14 contracts to 6, then 2, then zero. The local journal records the last target cancellation 8.008 ms after the position reached zero. FuBot released ownership only after it confirmed the position was closed and all three targets had canceled.</p>
+      <p>At 00:51.5, the three stops fill in sequence, reducing the position from 14 contracts to 6, then 2, then zero. The last target cancellation appears in the local journal 8.008 ms after the position reached zero. FuBot retained ownership until it could confirm that the position was closed and all three targets were canceled.</p>
       <figure class="journal">
         <figcaption class="evidence-head"><span>Local journal</span><span>UTC</span></figcaption>
-        <div><code>01:11:05.169951</code><span>Position reaches zero</span></div>
-        <div><code>01:11:05.177959</code><span>Last target cancels</span></div>
+        <div><code>01:11:05.169951</code><span>Zero position recorded</span></div>
+        <div><code>01:11:05.177959</code><span>Last target cancellation recorded</span></div>
         <div><code>01:11:06.197370</code><span>FuBot releases ownership</span></div>
       </figure>
       <h2>What a failed assertion told me</h2>
-      <p>In an offline MockstepX run, a target fill coincided with a request to change the paired stop. The test required an exact accounting of every change request. One unexpected <code>Modify</code> request failed that assertion. The simulator returned HTTP 200 with <code>success=false</code> and “Order not open.” The API contract permits this rejection, and the request changed no orders.</p>
-      <p>The proxy recorded when the request arrived. To find out how the outcome depended on what FuBot knew before sending it, I ran two matched controls with the same code.</p>
-      <p>When FuBot’s last check showed the target fill, a closed position and a canceled stop, it sent no modification. When the request was already in flight as the position closed, FuBot handled one rejection without retrying, even after reloading its saved state. Both controls passed. The original assertion still failed. That trace alone can’t establish what FuBot knew at dispatch or whether it acted incorrectly.</p>
+      <p>In an offline test with the original Python simulator, a target filled just as FuBot requested a change to the paired stop. The test accounted for every expected change request, so one additional <code>Modify</code> request caused the assertion to fail. The simulator returned HTTP 200 with <code>success=false</code> and “Order not open.” The API contract allows that rejection, and the request changed no orders.</p>
+      <p>The proxy recorded when the request arrived. To find out how the result depended on what FuBot knew before sending it, I ran two matched controls using the same code.</p>
+      <p>When FuBot’s last check showed that the target had filled, the position had closed, and the stop had been canceled, it sent no modification. If the request was already in flight when the position closed, FuBot handled the rejection without retrying, even after reloading its saved state.</p>
+      <p>Both controls passed, although the original assertion still failed. The trace alone can’t establish what FuBot knew when it sent the request or whether it acted incorrectly.</p>
     </article>
     <a class="next" href="timing.html">
       <span class="eyebrow"><span>Next &nbsp;/&nbsp; <span class="product-label">Fu<span class="product-end">Bot</span></span></span></span>
@@ -119,8 +121,8 @@
   </main>
   <footer class="wrap foot"><a class="brand" href="index.html"><img class="for-paper" src="assets/brand/on-light.svg" width="823" height="116" alt="Anthony Huynh"><img class="for-midnight" src="assets/brand/on-dark.svg" width="823" height="116" alt="Anthony Huynh"></a><a class="link" href="#top">Back to top <svg aria-hidden="true" class="icon i-up" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
     <div class="ownership">
-      <p><strong>© 2026 Anthony Huynh. All rights reserved.</strong> FuBot™, MockstepX™, and Entangled-CLI™ are trademarks of Anthony Huynh. Other trademarks belong to their respective owners.</p>
-      <p>Third-party names, marks, software, and assets, including broker interfaces and fonts, belong to their respective owners. Third-party licensed content is subject to its applicable license.</p>
+      <p><strong>© 2026 Anthony Huynh. All rights reserved.</strong> FuStack™, FuBot™, FuSim™, FuRelay™, FuNexus™, FuPilot™, FuDispatch™, FuAuth™, FuHistory™, MockstepX™ and Entangled-CLI™ are claimed trademarks of Anthony Huynh.</p>
+      <p>Third-party marks, software and assets remain subject to their respective ownership and licenses.</p>
     </div>
   </footer>
 </body>

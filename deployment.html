@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Which build is running? — Anthony Huynh</title>
-  <meta name="description" content="A service can be healthy while it runs yesterday’s code. I built Entangled-CLI to trace a release from its source revision to the installed executable and check that the running process uses that build.">
+  <title>Which build is running? | Anthony Huynh</title>
+  <meta name="description" content="A service can be healthy while running yesterday’s code. Entangled-CLI traces a release from its source revision to the installed executable and verifies that the running process uses that build.">
   <meta name="author" content="Anthony Huynh">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64">
@@ -15,16 +15,16 @@
   <meta name="theme-color" content="#0F151D">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Anthony Huynh">
-  <meta property="og:title" content="Which build is running? — Anthony Huynh">
-  <meta property="og:description" content="A service can be healthy while it runs yesterday’s code. I built Entangled-CLI to trace a release from its source revision to the installed executable and check that the running process uses that build.">
+  <meta property="og:title" content="Which build is running? | Anthony Huynh">
+  <meta property="og:description" content="A service can be healthy while running yesterday’s code. Entangled-CLI traces a release from its source revision to the installed executable and verifies that the running process uses that build.">
   <meta property="og:image" content="assets/brand/share-1200x630.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Anthony Huynh · AI + Software Engineering">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Which build is running? — Anthony Huynh">
-  <meta name="twitter:description" content="A service can be healthy while it runs yesterday’s code. I built Entangled-CLI to trace a release from its source revision to the installed executable and check that the running process uses that build.">
+  <meta name="twitter:title" content="Which build is running? | Anthony Huynh">
+  <meta name="twitter:description" content="A service can be healthy while running yesterday’s code. Entangled-CLI traces a release from its source revision to the installed executable and verifies that the running process uses that build.">
   <meta name="twitter:image" content="assets/brand/share-1200x630.png">
   <meta name="twitter:image:alt" content="Anthony Huynh · AI + Software Engineering">
   <link rel="preload" as="font" href="assets/type/InterDisplay-Medium.woff2" type="font/woff2" crossorigin>
@@ -41,6 +41,7 @@
         <a href="index.html#case">Case studies</a>
         <a href="index.html#projects">Projects</a>
         <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
       </nav>
       <div class="tools">
         <button hidden aria-label="Dark theme" title="Dark theme" aria-pressed="false" id="theme"><svg aria-hidden="true" class="icon i-moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M20.5 14.1A9 9 0 0 1 9.9 3.5 8.8 8.8 0 1 0 20.5 14Z"/></svg><svg aria-hidden="true" class="icon i-sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg></button>
@@ -53,7 +54,7 @@
     <header class="article-intro">
       <p class="eyebrow"><span><span class="product-label">Entangled-<span class="product-end">CLI</span></span> &nbsp;/&nbsp; Engineering notes</span></p>
       <h1>Which build is running?</h1>
-      <p class="lead">A service can be healthy while it runs yesterday’s code. I built Entangled-CLI to trace a release from its source revision to the installed executable and check that the running process uses that build.</p>
+      <p class="lead">A service can be healthy while running yesterday’s code. Entangled-CLI traces a release from its source revision to the installed executable and verifies that the running process uses that build.</p>
     </header>
     <section class="verification" aria-label="How Entangled-CLI verifies a FuBot deployment">
       <div><span class="clock">01 / Build</span><h2>Know the source</h2><p>Record the clean revision, source tree, and SHA-256 digest of the executable.</p></div>
@@ -62,32 +63,32 @@
     </section>
     <article class="article-text">
       <h2>A build I can deploy later</h2>
-      <p>Entangled-CLI is a Rust tool for managing systemd services on Ubuntu. The services run independently of the CLI. I can inspect logs, stage a configuration change, or diagnose a restart without putting a deployment tool in the application’s event path.</p>
-      <p>For FuBot, I can save a release build and deploy it later. Entangled-CLI copies the executable and its manifest into a private directory, then verifies the executable’s SHA-256 digest against the manifest. Before installation, the candidate checks the full set of installed strategy configurations.</p>
+      <p>Entangled-CLI is a Rust tool for managing systemd services on Ubuntu. It lets me inspect logs, stage configuration changes, and diagnose restarts while the applications run independently of the CLI.</p>
+      <p>For FuBot, I can save a release and deploy it later. Entangled-CLI copies the executable and its manifest into a private directory, verifies the executable’s SHA-256 digest against the manifest, and has the candidate validate every installed strategy configuration before installation.</p>
       <h2>A running process has its own identity</h2>
-      <p>Replacing a file on disk doesn’t change the code a process has already loaded. When a deployment restarts FuBot, Entangled-CLI checks that the service runs under the expected user and starts the expected executable without arguments. It compares the running executable’s SHA-256 digest with the intended build. Repeating the checks can catch a process that starts successfully and immediately restarts.</p>
+      <p>Replacing an executable on disk doesn’t change the code a running process has already loaded. After restarting FuBot, Entangled-CLI verifies that the service runs under the expected user and starts the intended executable without arguments. It also compares the running executable’s SHA-256 digest with the digest recorded for the release. Repeating these checks helps catch a process that starts successfully and immediately restarts.</p>
       <figure class="journal">
         <figcaption class="evidence-head"><span><span class="product-label">Fu<span class="product-end">Bot</span></span> restart</span><span>Verification schedule</span></figcaption>
-        <div><code>Immediately</code><span>Check service health, systemd result and running digest. Record the process ID and restart count.</span></div>
-        <div><code>After 5 seconds</code><span>Repeat the health and digest checks. Require the same process ID and restart count.</span></div>
-        <div><code>After 10 seconds</code><span>Repeat the checks once more. Verification ends here.</span></div>
+        <div><code>Immediately</code><span>Check service health, the systemd result, and the running executable’s digest. Record the process ID and restart count.</span></div>
+        <div><code>After 5 seconds</code><span>Repeat the health and digest checks, confirming that the process ID and restart count are unchanged.</span></div>
+        <div><code>After 10 seconds</code><span>Run the final health, identity, and digest checks.</span></div>
       </figure>
       <h2>What to record after a rollback</h2>
-      <p>If the restart fails, the CLI tries to restore and verify the previous version. The command still reports a failed deployment even if recovery succeeds.</p>
-      <p>The deployment record stores the hashes of the candidate, the previous version and the file left on disk. Its source fields describe that final file. If the CLI can’t establish where the file came from, it leaves those fields empty.</p>
+      <p>If the restart fails, Entangled-CLI attempts to restore and verify the previous version. A successful recovery still counts as a failed deployment.</p>
+      <p>The deployment record preserves the hashes of the candidate, the previous version, and the executable left on disk. Its source information describes that final executable. When the CLI can’t establish its origin, those fields remain empty.</p>
       <h2>A regression test that failed too soon</h2>
-      <p>One runtime configuration test stages a file with an extra edit the operator never requested. The supplied hash matches the altered file. To catch the edit, the privileged installer has to reconstruct the requested change from the installed file and reject the mismatch.</p>
-      <p>Two configuration tests stopped early because their temporary parent directories inherited overly broad write permissions from the test environment. The installer refused to use those directories. I set the permissions on the test directories to <code>0700</code> so only the owner had access and the tests could reach their intended checks.</p>
-      <p>These tests use disposable directories, simulated service management and controlled process identities. They check file contents, metadata, restart order and rollback outcomes. Verification on the deployment host is a separate step.</p>
+      <p>One configuration test stages a file containing an extra edit the operator never requested. The supplied hash matches the altered file, so the installer has to reconstruct the requested change from the installed configuration to catch the discrepancy.</p>
+      <p>Two tests initially stopped before reaching that check because their temporary parent directories inherited overly broad write permissions. The installer correctly refused to use them. Setting the test directories to <code>0700</code> restricted access to their owner and allowed the tests to reach the intended assertions.</p>
+      <p>These tests use disposable directories, simulated service management, and controlled process identities to verify file contents, metadata, restart order, and rollback outcomes. Verification on the deployment host remains a separate step.</p>
     </article>
     <a class="next" href="index.html#replay">
-      <span class="eyebrow"><span>Related &nbsp;/&nbsp; <span class="product-label">Mockstep<span class="product-end">X</span></span></span></span><span>Why a timestamp mismatch blocked the next request <svg aria-hidden="true" class="icon i-right" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+      <span class="eyebrow"><span>Related &nbsp;/&nbsp; Case 03</span></span><span>How three missing digits brought FuBot to a standstill <svg aria-hidden="true" class="icon i-right" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
     </a>
   </main>
   <footer class="wrap foot"><a class="brand" href="index.html"><img class="for-paper" src="assets/brand/on-light.svg" width="823" height="116" alt="Anthony Huynh"><img class="for-midnight" src="assets/brand/on-dark.svg" width="823" height="116" alt="Anthony Huynh"></a><a class="link" href="#top">Back to top <svg aria-hidden="true" class="icon i-up" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
     <div class="ownership">
-      <p><strong>© 2026 Anthony Huynh. All rights reserved.</strong> FuBot™, MockstepX™, and Entangled-CLI™ are trademarks of Anthony Huynh. Other trademarks belong to their respective owners.</p>
-      <p>Third-party names, marks, software, and assets, including broker interfaces and fonts, belong to their respective owners. Third-party licensed content is subject to its applicable license.</p>
+      <p><strong>© 2026 Anthony Huynh. All rights reserved.</strong> FuStack™, FuBot™, FuSim™, FuRelay™, FuNexus™, FuPilot™, FuDispatch™, FuAuth™, FuHistory™, MockstepX™ and Entangled-CLI™ are claimed trademarks of Anthony Huynh.</p>
+      <p>Third-party marks, software and assets remain subject to their respective ownership and licenses.</p>
     </div>
   </footer>
 </body>

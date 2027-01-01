@@ -40,7 +40,7 @@ document.addEventListener('keydown', event => {
 function player(id, title) {
   const video = document.createElement('video');
   video.controls = video.playsInline = true;
-  video.setAttribute('aria-label', title + (id === '03' ? ' — TopstepX Practice excerpts and recorded offline tests, silent with on-screen captions' : ' — TopstepX Practice, silent with on-screen captions'));
+  video.setAttribute('aria-label', title + (id === '03' ? ' TopstepX Practice excerpts and recorded offline tests. Silent with on-screen captions.' : ' TopstepX Practice. Silent with on-screen captions.'));
   video.preload = 'none';
   video.poster = 'assets/media/' + id + '-poster.png';
   video.src = 'assets/media/' + id + '.mp4';
@@ -161,7 +161,7 @@ function enhanceFilm(video, id) {
   video.addEventListener('error', () => {
     const msg = document.createElement('p');
     msg.className = 'unavailable';
-    msg.textContent = 'Video unavailable. You can still read the case study and transcript.';
+    msg.textContent = 'The video couldn’t load. The case study and transcript are still available.';
     bar.replaceWith(msg);
   }, {once:true});
   stage.append(picture, strip);
@@ -186,7 +186,7 @@ if (viewer && typeof viewer.showModal === 'function') {
       number.textContent = 'Case ' + id;
       select('#viewer-title').replaceChildren(number, id === '01' ? 'When is a position really closed?' : title);
       select('#read').href = id === '03' ? '#replay' : link.href.split('#')[0];
-      select('.viewer-foot span').textContent = id === '03' ? 'Practice + offline tests · Captioned' : 'TopstepX Practice · Captioned';
+      select('.viewer-foot span').textContent = id === '03' ? 'TopstepX Practice and offline tests · Captioned' : 'TopstepX Practice · Captioned';
       const video = player(id, title);
       screen.replaceChildren(video);
       enhanceFilm(video, id);

@@ -453,3 +453,34 @@ video:focus-visible {outline-offset:-3px}
 @media(max-width:380px) {
   .foot {column-gap:10px}
 }
+
+/* Entangled Labs and contact */
+.lab,.contact {border-top:1px solid var(--line);padding-block:clamp(36px,4vw,58px)}
+.lab-intro,.contact {display:grid;grid-template-columns:33% 1fr;gap:5%;align-items:center}
+.lab h2 {margin-top:14px;font-size:clamp(1.9rem,2.8vw,2.65rem);text-wrap:balance}
+.lab-intro p {font-size:1.05rem;line-height:1.65}
+.lab-results {display:grid;grid-template-columns:3fr 1fr;margin:34px 0 24px}
+.lab-results h3 {font:600 .78rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.07em;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.lab-results>div+div h3 {border-color:var(--ignition)}
+.lab-results ul {margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);list-style:none}
+.lab-results li,.lab-results p {color:var(--copy);padding:16px 20px 0 0;font-size:.96rem;line-height:1.45;text-wrap:pretty}
+.lab-results p {padding-right:0}
+.lab-results strong {display:block;color:var(--accent);font:500 clamp(2.25rem,3.1vw,3rem)/1.1 Display,Arial,sans-serif;letter-spacing:-.04em;margin-bottom:6px}
+.lab-results strong span {font-size:.74em}
+.lab-scope {font-size:.92rem;text-wrap:pretty}
+.contact a {width:fit-content;color:var(--accent);font-size:clamp(1rem,1.6vw,1.45rem);font-weight:500;padding-block:10px;overflow-wrap:anywhere}
+.contact a:hover {text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:900px) {
+  .lab-intro {grid-template-columns:38% 1fr}
+  .lab-results h3 {font-size:.72rem}
+}
+@media(max-width:760px) {
+  .lab-intro,.lab-results,.lab-results ul,.contact {display:block}
+  .lab-intro p {margin-top:16px;font-size:1rem}
+  .lab-results {margin-block:24px}
+  .lab-results>div+div {margin-top:20px}
+  .lab-results li,.lab-results p {display:grid;align-items:center;grid-template-columns:32% 1fr;gap:4%;padding:12px 0 0}
+  .lab-results strong {font-size:clamp(1.8rem,7.7vw,2.25rem);margin:0}
+  .contact a {display:inline-block;margin-top:6px}
+  .mast-row:has(#menu[hidden]) nav {flex-wrap:wrap;gap:0 16px}
+}
