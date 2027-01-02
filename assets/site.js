@@ -117,7 +117,7 @@ function enhanceFilm(video, id) {
     else video.pause();
   }
   toggle.addEventListener('click', playPause);
-  video.addEventListener('click', playPause);
+  video.addEventListener('click', () => { if (!video.controls) playPause() });
   range.addEventListener('input', () => {
     video.currentTime = Number(range.value);
     update();
@@ -153,11 +153,32 @@ function enhanceFilm(video, id) {
   for (const type of ['timeupdate', 'loadedmetadata', 'play', 'pause', 'ended', 'seeked']) {
     video.addEventListener(type, update);
   }
-  // If a viewer explicitly enables the original text track in browser settings,
-  // the in-page captions already account for it. Do not paint another layer.
-  video.textTracks.addEventListener('change', () => {
-    for (const track of video.textTracks) if (track.mode === 'showing') track.mode = 'hidden';
+  // Let the browser render selected tracks and expose its caption preferences.
+  const native = document.createElement('button');
+  native.type = 'button';
+  native.className = 'native-switch';
+  native.textContent = 'CC';
+  native.title = 'Browser controls and captions';
+  native.setAttribute('aria-label', native.title);
+  function setNative(enabled) {
+    video.controls = enabled;
+    deck.classList.toggle('native-mode', enabled);
+    native.setAttribute('aria-pressed', String(enabled));
+  }
+  native.addEventListener('click', () => {
+    const enable = !video.controls;
+    setNative(enable);
+    const english = video.textTracks[0];
+    if (english) english.mode = enable ? 'showing' : 'disabled';
   });
+  function followPreference() {
+    const showing = Array.from(video.textTracks).find(track => track.mode === 'showing');
+    if (showing) setNative(true);
+    deck.classList.toggle('has-cues', Boolean(showing?.cues?.length));
+  }
+  video.textTracks.addEventListener('change', followPreference);
+  video.querySelector('track')?.addEventListener('load', followPreference);
+  bar.insertBefore(native, expand);
   video.addEventListener('error', () => {
     const msg = document.createElement('p');
     msg.className = 'unavailable';
@@ -168,7 +189,8 @@ function enhanceFilm(video, id) {
   deck.append(stage, bar);
   picture.append(video);
   deck.classList.add('enhanced');
-  video.controls = false;
+  setNative(false);
+  followPreference();
   update();
 }
 
@@ -180,7 +202,7 @@ if (viewer && typeof viewer.showModal === 'function') {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const id = link.dataset.film;
-      const title = document.querySelectorAll('.study h3')[Number(id)-1].innerText;
+      const title = select(`.study .cover[data-film="${id}"]`).closest('.study').querySelector('h3').innerText;
       const number = document.createElement('span');
       number.className = 'case-index';
       number.textContent = 'Case ' + id;
@@ -192,7 +214,7 @@ if (viewer && typeof viewer.showModal === 'function') {
       enhanceFilm(video, id);
       select('#film video')?.pause();
       viewer.showModal();
-      video.play().catch(() => { /* Native controls remain available. */ });
+      video.play().catch(() => { /* Playback can be started with the play button. */ });
     });
   });
   select('#read').addEventListener('click', () => viewer.close());
@@ -201,9 +223,10 @@ if (viewer && typeof viewer.showModal === 'function') {
     if (event.target === viewer) viewer.close();
   });
   viewer.addEventListener('close', () => {
+    if (viewer.open) return;
     screen.querySelector('video')?.pause();
     screen.replaceChildren();
-    screen.classList.remove('enhanced');
+    screen.classList.remove('enhanced', 'native-mode', 'has-cues');
     screen.onfullscreenchange = null;
   });
   window.addEventListener('pagehide', () => { if (viewer.open) viewer.close() });
@@ -231,7 +254,7 @@ if (film) {
       film.play().catch(() => {});
       if (link.closest('details') || matchMedia('(max-width: 760px)').matches) {
         const container = film.closest('.player');
-        (container.querySelector('.toggle') || film).focus({preventScroll:true});
+        (film.controls ? film : container.querySelector('.toggle') || film).focus({preventScroll:true});
         container.scrollIntoView({block:'center'});
       }
     });

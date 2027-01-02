@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anthony Huynh | AI + Software Engineering</title>
+  <title>Anthony Huynh | Event-driven Rust systems and failure simulation</title>
   <meta name="description" content="Anthony Huynh’s engineering case studies cover event-driven Rust systems, API simulation, and deployment verification.">
   <meta name="author" content="Anthony Huynh">
   <meta name="color-scheme" content="light dark">
@@ -15,17 +15,17 @@
   <meta name="theme-color" content="#0F151D">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Anthony Huynh">
-  <meta property="og:title" content="Anthony Huynh | AI + Software Engineering">
+  <meta property="og:title" content="Anthony Huynh | Event-driven Rust systems and failure simulation">
   <meta property="og:description" content="Anthony Huynh’s engineering case studies cover event-driven Rust systems, API simulation, and deployment verification.">
-  <meta property="og:image" content="assets/brand/share-1200x630.png">
+  <meta property="og:image" content="https://sanebitsa.github.io/assets/brand/share-1200x630.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Anthony Huynh · AI + Software Engineering">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Anthony Huynh | AI + Software Engineering">
+  <meta name="twitter:title" content="Anthony Huynh | Event-driven Rust systems and failure simulation">
   <meta name="twitter:description" content="Anthony Huynh’s engineering case studies cover event-driven Rust systems, API simulation, and deployment verification.">
-  <meta name="twitter:image" content="assets/brand/share-1200x630.png">
+  <meta name="twitter:image" content="https://sanebitsa.github.io/assets/brand/share-1200x630.png">
   <meta name="twitter:image:alt" content="Anthony Huynh · AI + Software Engineering">
   <link rel="preload" as="font" href="assets/type/InterDisplay-Medium.woff2" type="font/woff2" crossorigin>
   <script>try { if(localStorage.getItem('ah-color') === 'dark') document.documentElement.dataset.theme='dark' } catch {}</script>
@@ -55,13 +55,14 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="intro">
       <div class="pitch" style="container-type:inline-size">
-        <p class="eyebrow">AI + Software Engineering</p>
+        <p class="eyebrow">Rust systems &amp; failure simulation</p>
         <h1 id="intro" style="font-size:10.12cqw">Building systems that<br><span>hold up under pressure.</span></h1>
-        <p class="lead">Event-driven systems in Rust, API simulators that reproduce real-world failures, and deployment tools that verify the running binary.</p>
+        <p class="lead">I build event-driven systems in Rust. When a failure is hard to reproduce, I simulate the API and run the released and patched binaries against the same inputs.</p>
         <div class="actions">
           <a class="primary" aria-label="Watch demo 01:00. Three stops. One position." href="ownership.html#film" data-film="01"><svg aria-hidden="true" class="icon i-play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M6 4.8c0-1 1.1-1.6 2-1.1l12 7.2a1.3 1.3 0 0 1 0 2.2L8 20.3a1.3 1.3 0 0 1-2-1.1Z" fill="currentColor" stroke="none"/></svg>Watch demo <span>01:00</span></a>
           <a class="link" href="#replay">Explore the replay <svg aria-hidden="true" class="icon i-down" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
         </div>
+        <a class="deploy-note" href="deployment.html">How I verify which build is running <span aria-hidden="true">→</span></a>
       </div>
       <div class="assembly" role="group" aria-label="Explore three featured projects">
         <img src="assets/stack.svg" width="620" height="480" alt="" fetchpriority="high">
@@ -119,7 +120,7 @@
           <span class="eyebrow">Entangled Labs / #001</span>
           <h2 id="lab-title">Testing the entire signal-to-exit pipeline</h2>
         </div>
-        <p>Two uninterrupted simulations replayed the December 31, 2026, MNQ futures session using the actual FuSim, FuHistory, FuPilot and FuBot binaries. An independently calculated reference identified every qualifying setup before replay.</p>
+        <p>Two uninterrupted simulations replayed the December 31, 2026, MNQ futures session using the actual FuSim, FuHistory, FuPilot and FuBot binaries. Before either run, a separate calculation identified which of the 92 quarter-hour intervals should produce a signal. I checked each decision against that reference, then checked delivery at FuBot.</p>
       </div>
       <div class="lab-results">
         <div>
@@ -147,25 +148,51 @@
             <p>During a TopstepX Practice session, seven entry orders and their seven protective stops were canceled without a single fill. Two hours after the first signal, FuBot rejected the next one before submitting an order. Even restarting the application failed to restore normal operation.</p>
           </div>
           <div class="comparison" role="group" aria-label="Offline B010 replay, creation times for the same order and results by build">
-            <div class="evidence-head"><span>Offline replay</span><span>Created at · UTC</span></div>
+            <div class="evidence-head"><span>300 s timeout</span><span>Created at · UTC</span></div>
             <div class="times"><span class="sr">Creation time of the same canceled order in each interface.</span><div>REST<code>04:55:57.000<mark>321</mark></code></div><div>Event stream<code>04:55:57.000<span aria-hidden="true">···</span></code></div></div>
             <div class="outcomes">
               <div><strong class="fail">Blocked</strong><p><b>Released binary</b>After all 14 orders were canceled, FuBot still retained one cancellation record and one active owner.</p></div>
-              <div><strong>Separate comparison</strong><p><b>Matching timestamps · 30-second timeout</b>The released build accepted the next request.</p></div>
+
               <div><strong class="pass">Passed</strong><p><b>Patched binary · 9/9 checks</b>FuBot cleared the cancellation record and released ownership before the next signal arrived. One simulated entry filled, and the subsequent exit left no position or working orders.</p></div>
             </div>
           </div>
           <div class="prose explanation">
-            <p>I reproduced the problem with MockstepX, the original Python simulator that later became FuSim. Earlier tests had used identical timestamps in both API interfaces. This time, the REST timestamp retained 321 microseconds beyond the event stream's millisecond precision. The released FuBot binary rejected a new signal 72 seconds after the last cancellation.</p>
+            <p>I reproduced the failure with MockstepX, the Python simulator that preceded FuSim. I held the simulator build, strategy configurations and 300-second timeout constant across both FuBot runs. For the same canceled order, REST retained 321 microseconds that the event stream dropped. The released build blocked a new signal 72 seconds after the last cancellation.</p>
             <h3>When can two timestamps match?</h3>
-            <p>FuBot compared the creation timestamp returned by REST with the one received through the event stream. REST reported microseconds, while the event stream reported milliseconds. Because the two values didn't match exactly, FuBot couldn't reconcile the cancellation and retained ownership of the previous operation.</p>
-            <p>The fix was to compare timestamps at the event stream's precision, but only for confirmed terminal updates to the same order. The existing safeguards for open orders, missing evidence, mismatched identities and conflicting timestamps remained intact.</p>
+            <p>The original comparison required an exact match. FuBot couldn’t connect the cancellation to the order it still owned.</p>
+            <p>I allowed a match at millisecond precision only for a confirmed terminal update to the same order. A working order still requires an exact match. Two different timestamps with submillisecond precision still conflict.</p>
           </div>
         </div>
         <div class="method"><h3 style="font:500 1.2rem/1.6 Inter,Arial,sans-serif;letter-spacing:inherit">Verifying the fix</h3><div>
-          <p>The released and patched FuBot binaries were tested against the same simulator build, using identical strategy configurations, a 300-second timeout and the 321-microsecond timestamp offset. The simulator's order history and fills were reconciled against FuBot's ledger and persisted ownership records. The patched binary passed all nine regression checks.</p>
+          <p>I compared the simulator’s orders and fills with FuBot’s ledger and saved ownership records. The first failure came before the next signal. The patched build had cleared both ownership records. The released build still held them.</p>
           <p>A separate test ran successive strategies using their exact TOML configurations. FuBot was restarted with no open position, while preserving the broker history and journal, to verify that state from one strategy did not interfere with the next.</p>
         </div></div>
+        <details class="proof" id="b010-checks">
+          <summary>Inspect the timestamp rule and all nine checks</summary>
+          <p>These are the creation times for the final entry order in the released build’s offline replay on 29 December 2026. I’ve omitted the identifiers and unrelated fields.</p>
+          <div class="pair"><code>REST         04:55:57.000321Z</code><code>Event stream 04:55:57.000Z</code></div>
+          <p>Here’s my shorthand for the timestamp comparison in the patched cancellation handler. It runs after the order identity and authority checks. The stream value must land exactly on a millisecond boundary for the fallback to apply.</p>
+          <pre><code>if stream == rest: return true
+return confirmed_terminal
+   and stream == floor_to_ms(rest)</code></pre>
+          <table>
+            <caption>Expected behavior and recorded results for the two 300-second runs</caption>
+            <thead><tr><th scope="col">Expected at each checkpoint</th><th scope="col">Released</th><th scope="col">Patched</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">14 orders in the simulator</th><td>Pass</td><td>Pass</td></tr>
+              <tr><th scope="row">One open limit, one suspended stop, 12 canceled orders and no fills, trades or positions</th><td>Pass</td><td>Pass</td></tr>
+              <tr><th scope="row">321 µs beyond the millisecond in the open order’s REST creation time</th><td>Pass</td><td>Pass</td></tr>
+              <tr><th scope="row">Both histories agree on 14 cancellations with no fills, open orders, positions or trades</th><td>Pass</td><td>Pass</td></tr>
+              <tr><th scope="row">No active lifecycle before the next signal</th><td>Fail</td><td>Pass</td></tr>
+              <tr><th scope="row">No pending timed cancellation before the next signal</th><td>Fail</td><td>Pass</td></tr>
+              <tr><th scope="row">Exactly one execution result for the next signal</th><td>Fail</td><td>Pass</td></tr>
+              <tr><th scope="row">One simulated trade and one position of size one</th><td>Fail</td><td>Pass</td></tr>
+              <tr><th scope="row">No position or open orders at the end</th><td>No result</td><td>Pass</td></tr>
+            </tbody>
+          </table>
+          <p>The released run recorded a denial before submitting another order. Its results contain no final checkpoint. The patched run reached all nine.</p>
+          <p>In a separate run, the released build accepted the next signal with identical timestamps and a 30-second timeout. Both the precision and the timeout changed, so that comparison alone can’t isolate the cause.</p>
+        </details>
         <section id="film" class="third-film" aria-labelledby="montage-title">
           <div class="player">
             <video controls playsinline preload="none" width="1920" height="1080" poster="assets/media/03-poster.png"
@@ -235,7 +262,7 @@
             <button type="button" class="fus-key" data-unit="fuhistory" aria-controls="fus-reading" aria-pressed="false">Fu<span>History</span><small>Historical data</small></button>
             <button type="button" class="fus-key" data-unit="entangled" aria-controls="fus-reading" aria-pressed="false">Entangled-<span>CLI</span><small>Deployment</small></button>
           </div>
-          <p id="fus-help"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 9V7a3 3 0 0 1 6 0v2M4 6V4m15 2 1-2M4 12l-2 1m18-1 2 1"/><path d="M10 15V8a1.75 1.75 0 0 1 3.5 0v4l4.5 1a3 3 0 0 1 2 3.5L18 22H10l-4.5-6q-.6-2.2 1.9-2.5Z"/></svg>Select a component to see how it fits into FuStack.</p>
+          <p id="fus-help"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 9V7a3 3 0 0 1 6 0v2M4 6V4m15 2 1-2M4 12l-2 1m18-1 2 1"/><path d="M10 15V8a1.75 1.75 0 0 1 3.5 0v4l4.5 1a3 3 0 0 1 2 3.5L18 22H10l-4.5-6q-.6-2.2 1.9-2.5Z"/></svg>Select a component. <a href="#capabilities">View all capabilities</a></p>
         </div>
         <div id="fus-reading" aria-live="polite" aria-atomic="true">
           <article id="fubot">
@@ -254,7 +281,7 @@
             <p>MockstepX began as a lightweight Python server for testing ProjectX API calls. Over time, it evolved into a realistic end-to-end testing environment that could reproduce delayed events, missing responses and order lifecycle failures using the actual application binaries.</p>
             <p>As more projects came to rely on it, the simulator was rewritten in Rust and became a first-class member of FuStack: FuSim.</p>
             <p>In one test, FuSim accepted an order but dropped the response. FuBot recovered <strong>without submitting it twice</strong>.</p>
-            <p>FuSim 0.1.0 passed independent review of all eight required synthetic qualification milestones.</p>
+            <p>All eight milestones passed independent review in isolated synthetic tests. The review checked the Rust simulator against a fixed Python reference, including event order, error responses and timestamp precision. Production deployment remains separate.</p>
             <a class="link more" href="#replay">Explore the original timestamp regression</a>
           </article>
           <article id="furelay">
@@ -269,7 +296,7 @@
             <h3>Fu<span>Nexus</span></h3>
             <h4>Keeping critical events flowing under load</h4>
             <p>Market data and broker events have different delivery requirements. An outdated quote can be discarded, but a missed order cancellation can leave FuBot with an incorrect view of its state. FuNexus separates these streams so heavy market data traffic does not block critical broker updates.</p>
-            <p>During an hour-long synthetic load test, all <strong>60,486 broker events</strong> arrived in order without loss or duplication.</p>
+            <p>In an hour-long synthetic test, all <strong>60,486 broker events</strong> arrived in order without duplicates, about 17 per second on average. Meanwhile, the market data queue discarded 458,469 older updates as it reached its 32-item limit. I was testing whether the two streams interfered with each other. These counts don’t measure latency.</p>
             <a class="link more" href="timing.html">See how FuBot confirms a fill</a>
           </article>
           <article id="fupilot">
@@ -306,7 +333,7 @@
             <h3>Entangled-<span>CLI</span></h3>
             <h4>Managing FuStack from a single command line</h4>
             <p>Entangled-CLI handles application installation, configuration, upgrades, service management and strategy deployment. It validates strategy configurations before installation and verifies the health of services after deployment.</p>
-            <p>After restarting FuBot, it confirms that the <strong>running executable matches the intended build</strong>, repeating the checks at five and ten seconds to detect unexpected restarts.</p>
+            <p>After restarting FuBot, I check the running executable’s digest against the release and repeat the checks at five and ten seconds. Even if rollback succeeds, the deployment is recorded as failed.</p>
             <a class="link more" href="deployment.html">See the deployment checks</a>
           </article>
           <article id="fus-signal">
@@ -323,12 +350,65 @@
         </div>
       </div>
     </section>
+    <section class="wrap section capabilities" id="capabilities" aria-labelledby="capabilities-heading">
+      <h2 id="capabilities-heading">FuStack <span>Architecture &amp; Capabilities</span></h2>
+      <p>FuRelay and FuPilot propose actions. FuBot decides whether to send an order.</p>
+      <div class="cap-group">
+        <h3><span aria-hidden="true">01</span>Market data</h3>
+        <dl>
+          <dt class="product-label"><a href="#funexus">Fu<span class="product-end">Nexus</span></a></dt>
+          <dd>Streams ProjectX quotes and broker events over independently recovering channels.</dd>
+          <dt class="product-label"><a href="#fuhistory">Fu<span class="product-end">History</span></a></dt>
+          <dd>Discovers sessions and resumes completed minute bars from a checkpoint.</dd>
+        </dl>
+      </div>
+      <div class="cap-group">
+        <h3><span aria-hidden="true">02</span>Strategy intelligence</h3>
+        <dl>
+          <dt class="product-label"><a href="#furelay">Fu<span class="product-end">Relay</span></a></dt>
+          <dd>Validates, deduplicates and normalizes TradingView alerts.</dd>
+          <dt class="product-label"><a href="#fupilot">Fu<span class="product-end">Pilot</span></a></dt>
+          <dd>Runs deterministic TOML rules on EMA, VWAP and ATR. Only enabled strategies send signals.</dd>
+          <dt class="product-label">Fu<span class="product-end">Alpha</span></dt>
+          <dd>Experimental shadow predictions and replay. No order submission.</dd>
+        </dl>
+      </div>
+      <div class="cap-group">
+        <h3><span aria-hidden="true">03</span>Execution</h3>
+        <dl>
+          <dt class="product-label"><a href="ownership.html">Fu<span class="product-end">Bot</span></a></dt>
+          <dd>Selects a strategy, checks risk and tracks protective orders in a persistent ledger.</dd>
+          <dt class="product-label"><a href="#fudispatch">Fu<span class="product-end">Dispatch</span></a></dt>
+          <dd>Translates socket requests into broker calls. Tested offline only. Integration and deployment pending.</dd>
+        </dl>
+      </div>
+      <div class="cap-group">
+        <h3><span aria-hidden="true">04</span>Operations</h3>
+        <dl>
+          <dt class="product-label"><a href="#fuauth">Fu<span class="product-end">Auth</span></a></dt>
+          <dd>Renews sessions and shares tokens with authorized readers.</dd>
+          <dt class="product-label"><a href="deployment.html">Entangled-<span class="product-end">CLI</span></a></dt>
+          <dd>Deploys builds, checks service health and activates strategies.</dd>
+          <dt class="product-label">Entangled-<span class="product-end">UDS</span></dt>
+          <dd>Frames JSON messages and pairs replies with requests over Unix sockets.</dd>
+        </dl>
+      </div>
+      <div class="cap-group">
+        <h3><span aria-hidden="true">05</span>Testing</h3>
+        <dl>
+          <dt class="product-label"><a href="#fusim">Fu<span class="product-end">Sim</span></a></dt>
+          <dd>Private simulator for delayed events, dropped replies and repeatable fills.</dd>
+          <dt class="product-label"><a href="#lab001">Entangled <span class="product-end">Labs</span></a></dt>
+          <dd>Tests pinned binaries offline with historical bars and synthetic fills. In three Lab 002 replays, FuBot received a duplicate signal while connected to FuSim. Each run ignored the duplicate and ended with no position or open orders.</dd>
+        </dl>
+      </div>
+    </section>
     <section class="wrap section about" id="about" aria-labelledby="about-heading">
       <h2 id="about-heading">About me</h2>
       <div>
         <p>I was about ten when I started programming on an 8086 with a monochrome display. A friend of my dad’s had given him the computer along with a book on MS-DOS. I went on to write games in QBasic and learned Logo and Pascal in high school. Before I graduated, I was already taking college computer science courses at California State University, Sacramento.</p>
         <p>Over the next decade or so, I earned a B.S. in Physiological Science at UCLA and a Doctor of Pharmacy degree at USC. After graduation, I returned to programming as a hobby, teaching myself Ruby, Python, C, C++, Go, and Rust, along with 32-bit and 64-bit x86 assembly using NASM.</p>
-        <p>Today I design and build event-driven systems in Rust, API simulators and deployment-verification tools. I use AI agents throughout development and testing. I’m especially interested in how software behaves when events arrive out of order, state is incomplete, or a process has to recover after a restart.</p>
+        <p>Today I design and build event-driven systems in Rust, API simulators and deployment-verification tools. I use AI agents to help write code and tests. To check the results independently, I compare the application’s decisions with recorded broker events or with a reference calculated before the test. I’m especially interested in how software behaves when events arrive out of order, state is incomplete, or a process has to recover after a restart.</p>
       </div>
     </section>
     <section class="wrap contact" id="contact" aria-labelledby="contact-heading">

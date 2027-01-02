@@ -431,7 +431,10 @@ video:focus-visible {outline-offset:-3px}
 @media(max-height:560px) and (orientation:landscape) {
   dialog {width:96%;min-width:0;max-height:97dvh;background:#0f151d}
   .viewer-head {position:absolute;top:0;right:0;padding:0;z-index:2}
-  .viewer-head h2,.viewer-foot {display:none}
+  .viewer-head h2,.viewer-foot span {display:none}
+  .viewer-foot {display:flex;align-items:center;padding:0 12px;justify-content:center;background:var(--white)}
+  .viewer-foot .link {min-height:44px}
+  #screen.enhanced:not(:fullscreen) .film-stage {width:min(100%,calc((96dvh - 100px)*16/9))}
   #dismiss {background:#0f151ddf;color:white}
   #screen.enhanced {padding-right:44px}
   #screen.enhanced:fullscreen {padding-right:0}
@@ -483,4 +486,87 @@ video:focus-visible {outline-offset:-3px}
   .lab-results strong {font-size:clamp(1.8rem,7.7vw,2.25rem);margin:0}
   .contact a {display:inline-block;margin-top:6px}
   .mast-row:has(#menu[hidden]) nav {flex-wrap:wrap;gap:0 16px}
+}
+
+/* Use the available text measure, including when the root font grows. */
+.mast-row {flex-wrap:wrap;height:auto;min-height:76px}
+.mast-row nav {flex-wrap:wrap;row-gap:0}
+@media(min-width:761px) {
+  .mast-row nav {flex:1 1 auto;min-width:0;width:0;justify-content:flex-end}
+}
+@media(max-width:760px) {
+  .mast-row {min-height:68px}
+}
+@media(min-width:1051px) {
+  .mast-row {min-height:84px}
+}
+main,footer,dialog {overflow-wrap:anywhere}
+.actions,.times>div,.evidence-head,.viewer-foot {flex-wrap:wrap}
+.primary {white-space:normal}
+#dismiss {flex:none}
+.comparison,.lab-results,.journal,.article,.assembly {container-type:inline-size}
+.times code,.journal code {overflow-wrap:anywhere}
+@container (width < 22rem) {
+  .times>div {display:block}
+  .times code {display:block}
+  .outcomes>div,.journal div,.lab-results li,.lab-results p {display:block}
+  .journal code {display:block}
+  [data-time] {flex-wrap:wrap;gap:4px 12px}
+}
+@container (width < 32rem) {
+  .lab-results ul {grid-template-columns:1fr}
+  .lab-results li,.lab-results p {grid-template-columns:minmax(max-content,32%) 1fr}
+  .journal div {display:block}
+  .journal code {display:block}
+}
+@container (width < 26rem) {
+  .layer {font-size:clamp(13px,3.5cqw,14px)}
+  .layer .icon {display:none}
+}
+dialog {overflow:auto}
+.transport {flex-wrap:wrap;row-gap:2px}
+.transport .native-switch {border:1px solid #a7b6c6;font:600 .78rem/1 Inter,Arial,sans-serif;width:max(44px,2rem)}
+.native-switch[aria-pressed=true] {background:#e7efff;color:#152330}
+.native-mode .transport > :not(.expand,.native-switch),.native-mode .mobile-caption {display:none}
+.native-mode .transport {justify-content:flex-end}
+.native-mode .picture {aspect-ratio:16/9;position:relative;box-sizing:content-box;padding-bottom:128px}
+.native-mode video {position:absolute;inset:0;height:100%;object-fit:contain;object-position:top;cursor:auto}
+#film .player:fullscreen,.player:fullscreen {overflow:auto;justify-content:safe center}
+.player:fullscreen > * {flex:none}
+@container film (width < 26rem) {
+  .transport {justify-content:space-between}
+  .transport input {flex-basis:100%;order:-1}
+}
+@container film (width < 14rem) {
+  .transport {column-gap:3px}
+  .transport .duration {display:none}
+}
+
+.times code mark,.times code span {white-space:nowrap}
+@media(max-width:380px) {
+  .comparison {margin-inline:-11px}
+  .journal {padding-inline:9px}
+}
+@media(min-width:381px) and (max-width:430px) {
+  .times code {letter-spacing:0}
+}
+/* Reserve a separate cue area for the browser. Cover only the baked-in
+   caption strip once the selected track has loaded, leaving the controls live. */
+.native-mode.has-cues .picture {padding-bottom:clamp(184px,21cqw,260px);container-type:inline-size}
+.native-mode.has-cues .picture::after {
+  content:"";position:absolute;inset:46.46cqw 0 auto;height:9.8cqw;
+  background:#0f151d;pointer-events:none;
+}
+@media(max-height:560px) and (orientation:landscape) {
+  dialog:has(.native-mode)[open] {display:flex;flex-direction:column}
+  dialog:has(.native-mode) .viewer-foot {order:-1;position:sticky;top:0;z-index:1}
+  dialog:has(.native-mode) #screen {flex:none}
+}
+
+dialog:has(.native-mode) {width:min(94%,1100px,calc((94dvh - 395px)*16/9))}
+@media(max-height:560px) and (orientation:landscape) {
+  dialog:has(.native-mode) {width:96%}
+  #screen.native-mode:not(:fullscreen) .film-stage {width:clamp(270px,calc((97dvh - 198px)*16/9),100%)}
+  .native-mode.has-cues .picture {padding-bottom:150px}
+  .native-mode:fullscreen .film-stage {width:clamp(270px,calc((100dvh - 205px)*16/9),100%)}
 }
